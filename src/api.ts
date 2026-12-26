@@ -14,6 +14,7 @@
 
 import type { Equipment } from "./types";
 
+// CP1
 export async function getItems(): Promise<Equipment[]> {
   const res = await fetch("/api/items");
 
@@ -22,4 +23,72 @@ export async function getItems(): Promise<Equipment[]> {
   }
 
   return res.json();
+}
+
+// ตรวจสอบข้อผิดพลาดจาก Server
+async function checkResponse(res: Response): Promise<void> {
+  if (!res.ok) {
+    const body: unknown = await res.json();
+
+    let message = `เกิดข้อผิดพลาด (${res.status})`;
+
+    if (
+      typeof body === "object" &&
+      body !== null &&
+      "message" in body &&
+      typeof body.message === "string"
+    ) {
+      message = body.message;
+    }
+
+    throw new Error(message);
+  }
+}
+
+// เพิ่มอุปกรณ์
+export async function addRequest(name: string): Promise<Equipment> {
+  const res = await fetch("/api/items", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name }),
+  });
+
+  await checkResponse(res);
+  return res.json();
+}
+
+// ยืมอุปกรณ์
+export async function borrowRequest(
+  id: number,
+  userId: string,
+): Promise<void> {
+  const res = await fetch(`/api/items/${id}/borrow`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ userId }),
+  });
+
+  await checkResponse(res);
+}
+
+// คืนอุปกรณ์
+export async function returnRequest(id: number): Promise<void> {
+  const res = await fetch(`/api/items/${id}/return`, {
+    method: "POST",
+  });
+
+  await checkResponse(res);
+}
+
+// ลบอุปกรณ์
+export async function removeRequest(id: number): Promise<void> {
+  const res = await fetch(`/api/items/${id}`, {
+    method: "DELETE",
+  });
+
+  await checkResponse(res);
 }

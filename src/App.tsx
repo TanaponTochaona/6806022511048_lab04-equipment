@@ -3,6 +3,7 @@ import type { Equipment } from "./types";
 import { getItems } from "./api";
 import { EquipmentList } from "./components/EquipmentList";
 import { listAvailable } from "./domain/borrowRules";
+import { AddForm } from "./components/AddForm";
 
 export default function App() {
   const {
@@ -24,14 +25,16 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>ระบบยืม-คืนอุปกรณ์</h1>
+  <main>
+    <h1>ระบบยืม-คืนอุปกรณ์</h1>
 
-      <p>
-        มีอุปกรณ์ {items.length} รายการ · ว่าง {listAvailable(items).length}
-      </p>
+    <AddForm />
 
-      <EquipmentList items={items} />
-    </main>
-  );
+    <p>
+      มีอุปกรณ์ {items.length} รายการ · ว่าง {listAvailable(items).length}
+    </p>
+
+    <EquipmentList items={items} />
+  </main>
+);
 }
