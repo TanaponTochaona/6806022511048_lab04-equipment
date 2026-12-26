@@ -1,3 +1,4 @@
+
 import { useQuery } from "@tanstack/react-query";
 import type { Equipment } from "./types";
 import { getItems } from "./api";
@@ -8,7 +9,7 @@ import { AddForm } from "./components/AddForm";
 export default function App() {
   const {
     data: items = [],
-    isPending,
+    isLoading,
     isError,
     error,
   } = useQuery<Equipment[], Error>({
@@ -16,7 +17,7 @@ export default function App() {
     queryFn: getItems,
   });
 
-  if (isPending) {
+  if (isLoading) {
     return <p>กำลังโหลด...</p>;
   }
 
@@ -25,16 +26,17 @@ export default function App() {
   }
 
   return (
-  <main>
-    <h1>ระบบยืม-คืนอุปกรณ์</h1>
+    <main>
+      <h1>ระบบยืม-คืนอุปกรณ์</h1>
 
-    <AddForm />
+      <AddForm />
 
-    <p>
-      มีอุปกรณ์ {items.length} รายการ · ว่าง {listAvailable(items).length}
-    </p>
+      <p>
+        มีอุปกรณ์ {items.length} รายการ · ว่าง{" "}
+        {listAvailable(items).length}
+      </p>
 
-    <EquipmentList items={items} />
-  </main>
-);
+      <EquipmentList items={items} />
+    </main>
+  );
 }
